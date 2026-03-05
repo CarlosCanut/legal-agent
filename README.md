@@ -42,18 +42,12 @@ pnpm db:reset                 # migrate + ingest
 flowchart TD
   A["User asks question in tenant route"] --> B["POST /api/chat/[tenantSlug]"]
   B --> C["Validate tenant + model selection"]
-  C --> D["createModel(...) + streamText(...)"]
+  C --> D["Run agent"]
   D --> E{"Tool call needed?"}
   E -- "No" --> F["Stream assistant response"]
   E -- "Yes" --> G["search_general_legal_docs OR search_law_firm_docs"]
-  G --> H["rag-service.ts"]
-  H --> I["embedText(query)"]
-  I --> J["legal-chunk-repository.searchChunks(...)"]
-  J --> K["Supabase RPC: match_legal_chunks(...)"]
-  K --> L["public.legal_chunks + pgvector index"]
-  L --> M["Top-K scoped matches + similarity"]
-  M --> N["Tool returns citation rows + URLs"]
-  N --> D
+  G --> N["Tool returns citation rows + URLs"]
+  N --> E
   F --> O["Final answer with inline citations"]
 ```
 
